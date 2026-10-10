@@ -57,7 +57,7 @@
     const { saveTournamentMeta } = window.FirebaseAPI;
     saveTournamentMeta(TOURNAMENT_ID, {
       createdAt: new Date().toISOString(),
-      name: 'Copa América Manager'
+      name: 'Eurocopa Manager'
     }).catch((e) => console.warn('[Firebase] meta save error', e));
 
     // Suscripción en tiempo real

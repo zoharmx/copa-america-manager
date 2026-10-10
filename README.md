@@ -1,10 +1,10 @@
-# 🏆 Copa América Manager
+# 🏆 Eurocopa Manager
 
-Simulador de Copa América con persistencia en tiempo real usando **Firebase Firestore**, desplegado en **Vercel**.
+Simulador de Eurocopa (UEFA) con persistencia en tiempo real usando **Firebase Firestore**, desplegado en **Vercel**.
 
 ## ✨ Características
 
-- **24 selecciones**: 13 de América (10 CONCACAF + 3 CONMEBOL) + 11 invitadas (8 UEFA, 2 AFC y 1 CAF)
+- **24 selecciones**: 20 de UEFA + 4 invitadas (2 CONMEBOL, 1 CONCACAF y 1 CAF)
 - Sorteo oficial automático (4 bombos de 6 armados por **ranking FIFA**, **6 grupos de 4**)
 - **Clasifican a octavos** los 2 primeros de cada grupo + los **4 mejores terceros** (tabla de terceros en vivo)
 - Gestión completa de fase de grupos y eliminatorias (octavos, cuartos, semis, final)
@@ -18,12 +18,12 @@ Simulador de Copa América con persistencia en tiempo real usando **Firebase Fir
 
 | Bombo | Selecciones (ranking FIFA) |
 |-------|-------------|
-| 1 | Argentina (2), **Francia** (3), Brasil (5), **Portugal** (7), **Holanda** (9), México (10) |
-| 2 | **Alemania** (12), **Croacia** (13), Estados Unidos (16), **Senegal** (18), **Noruega** (19), Uruguay (20) |
-| 3 | **Dinamarca** (21), Canadá (30), **Corea del Sur** (32), **Suecia** (37), Panamá (44), Costa Rica (51) |
-| 4 | Honduras (66), Jamaica (71), Haití (88), **China** (91), Guatemala (97), Surinam (125) |
+| 1 | España (1), **Argentina** (2), Francia (3), Inglaterra (4), **Brasil** (5), Portugal (7) |
+| 2 | Bélgica (8), Holanda (9), **México** (10), Alemania (12), Croacia (13), Italia (15) |
+| 3 | Noruega (19), Dinamarca (21), Austria (23), Turquía (27), Ucrania (33), Polonia (36) |
+| 4 | Suecia (37), Serbia (40), Escocia (42), Irlanda (s/d), **Ghana** (65), Israel (s/d) |
 
-> En **negrita** las 11 selecciones invitadas (aparecen con la etiqueta `INV` en las tablas).
+> En **negrita** las 4 selecciones invitadas (aparecen con la etiqueta `INV` en las tablas). `s/d`: sin dato de ranking, fuera del top 50.
 
 **Fase de grupos**: 6 grupos (A–F) de 4 equipos, todos contra todos → 36 partidos.
 
