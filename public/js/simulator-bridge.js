@@ -8,6 +8,15 @@
 // Si Firebase no está configurado, la app sigue funcionando 100% local.
 
 (function () {
+  // Abre una edición nueva al cambiar la lista y conserva el torneo anterior.
+  const rosterVersion = 'intercontinental-clubes-24-v2';
+  if (localStorage.getItem('tournament_roster') !== rosterVersion) {
+    const previousId = localStorage.getItem('tournament_id');
+    if (previousId) localStorage.setItem('previous_tournament_id', previousId);
+    localStorage.setItem('tournament_id', 'torneo_' + Date.now());
+    localStorage.setItem('tournament_roster', rosterVersion);
+  }
+
   const TOURNAMENT_ID =
     localStorage.getItem('tournament_id') ||
     (() => {
@@ -57,7 +66,7 @@
     const { saveTournamentMeta } = window.FirebaseAPI;
     saveTournamentMeta(TOURNAMENT_ID, {
       createdAt: new Date().toISOString(),
-      name: 'Eurocopa Manager'
+      name: 'Mundial Intercontinental'
     }).catch((e) => console.warn('[Firebase] meta save error', e));
 
     // Suscripción en tiempo real

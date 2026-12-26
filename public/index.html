@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestor Eurocopa Pro</title>
+    <title>Mundial Intercontinental</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -31,16 +31,16 @@
         }
 
         .flag-icon {
-            width: 28px;
-            height: 20px;
-            object-fit: cover;
-            border-radius: 3px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex-shrink: 0;
         }
 
         .flag-lg {
             width: 48px;
-            height: 36px;
+            height: 48px;
+            object-fit: contain;
         }
 
         .glass-panel {
@@ -87,11 +87,11 @@
     <div class="max-w-7xl mx-auto p-4 md:p-6">
         <header class="text-center mb-8 relative">
             <h1 class="text-3xl md:text-5xl font-extrabold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400">
-                Eurocopa Manager
+                Mundial Intercontinental
             </h1>
-            <p class="text-slate-400">Gestión Total del Torneo &middot; 24 selecciones &middot; 6 grupos</p>
+            <p class="text-slate-400">Gestión Total del Torneo &middot; 24 clubes &middot; 6 grupos</p>
             
-            <button id="btn-new-tournament" class="absolute top-0 right-0 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white text-xs font-medium transition-colors" title="Empezar un torneo nuevo (borra los resultados actuales)">
+            <button id="btn-new-tournament" class="mt-3 lg:absolute lg:top-0 lg:right-0 lg:mt-0 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white text-xs font-medium transition-colors" title="Empezar un torneo nuevo (borra los resultados actuales)">
                 🔄 Nuevo Torneo
             </button>
             
@@ -182,9 +182,9 @@
                 
                 <!-- Champion Banner -->
                 <div id="champion-banner" class="hidden mt-8 text-center animate-pulse">
-                     <h2 class="text-3xl font-bold text-yellow-400 mb-4">¡CAMPEÓN DE AMÉRICA!</h2>
+                     <h2 class="text-3xl font-bold text-yellow-400 mb-4">¡CAMPEÓN INTERCONTINENTAL!</h2>
                      <div class="inline-block glass-panel p-6 border-2 border-yellow-500 rounded-2xl shadow-[0_0_30px_rgba(234,179,8,0.3)]">
-                         <img id="champion-flag-img" src="" class="w-32 h-24 object-cover mx-auto rounded shadow-lg mb-4">
+                         <img id="champion-flag-img" alt="" class="w-32 h-32 object-contain mx-auto mb-4">
                          <h1 id="champion-name-txt" class="text-4xl font-extrabold text-white"></h1>
                      </div>
                 </div>
@@ -241,7 +241,7 @@
                 <!-- Match Score Section -->
                 <div class="flex items-center justify-between gap-4 mb-8 bg-slate-900/50 p-6 rounded-xl">
                     <div class="flex flex-col items-center gap-2 w-1/3">
-                        <img id="modal-t1-flag" src="" class="flag-lg rounded shadow">
+                        <img id="modal-t1-flag" alt="" class="flag-lg">
                         <span id="modal-t1-name" class="font-bold text-center"></span>
                     </div>
                     <div class="flex items-center gap-4 w-1/3 justify-center">
@@ -250,7 +250,7 @@
                         <input type="number" id="modal-s2" min="0" value="0" class="w-16 h-12 text-2xl text-center bg-slate-700 border border-slate-600 rounded text-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div class="flex flex-col items-center gap-2 w-1/3">
-                        <img id="modal-t2-flag" src="" class="flag-lg rounded shadow">
+                        <img id="modal-t2-flag" alt="" class="flag-lg">
                         <span id="modal-t2-name" class="font-bold text-center"></span>
                     </div>
                 </div>
@@ -296,42 +296,8 @@
         </div>
     </div>
 
+    <script src="js/clubes.js?v=intercontinental-2"></script>
     <script>
-        // Core Data
-        // 24 selecciones: 20 de UEFA + 4 invitadas (inv: true) de CONMEBOL, CONCACAF
-        // y CAF. Bombos por ranking FIFA (20 jul 2026, entre parentesis; s/d = sin dato,
-        // fuera del top 50): los 6 mejores al bombo 1, los 6 siguientes al 2, etc. -> 6 grupos de 4.
-        const teamsData = [
-            // Bombo 1
-            { id: 'ESP', name: "España", flag: "https://flagcdn.com/w40/es.png", pot: 1 },                   // 1
-            { id: 'ARG', name: "Argentina", flag: "https://flagcdn.com/w40/ar.png", pot: 1, inv: true },     // 2
-            { id: 'FRA', name: "Francia", flag: "https://flagcdn.com/w40/fr.png", pot: 1 },                  // 3
-            { id: 'ENG', name: "Inglaterra", flag: "https://flagcdn.com/w40/gb-eng.png", pot: 1 },           // 4
-            { id: 'BRA', name: "Brasil", flag: "https://flagcdn.com/w40/br.png", pot: 1, inv: true },        // 5
-            { id: 'POR', name: "Portugal", flag: "https://flagcdn.com/w40/pt.png", pot: 1 },                 // 7
-            // Bombo 2
-            { id: 'BEL', name: "Belgica", flag: "https://flagcdn.com/w40/be.png", pot: 2 },                  // 8
-            { id: 'NED', name: "Holanda", flag: "https://flagcdn.com/w40/nl.png", pot: 2 },                  // 9
-            { id: 'MEX', name: "Mexico", flag: "https://flagcdn.com/w40/mx.png", pot: 2, inv: true },        // 10
-            { id: 'GER', name: "Alemania", flag: "https://flagcdn.com/w40/de.png", pot: 2 },                 // 12
-            { id: 'CRO', name: "Croacia", flag: "https://flagcdn.com/w40/hr.png", pot: 2 },                  // 13
-            { id: 'ITA', name: "Italia", flag: "https://flagcdn.com/w40/it.png", pot: 2 },                   // 15
-            // Bombo 3
-            { id: 'NOR', name: "Noruega", flag: "https://flagcdn.com/w40/no.png", pot: 3 },                  // 19
-            { id: 'DEN', name: "Dinamarca", flag: "https://flagcdn.com/w40/dk.png", pot: 3 },                // 21
-            { id: 'AUT', name: "Austria", flag: "https://flagcdn.com/w40/at.png", pot: 3 },                  // 23
-            { id: 'TUR', name: "Turquia", flag: "https://flagcdn.com/w40/tr.png", pot: 3 },                  // 27
-            { id: 'UKR', name: "Ucrania", flag: "https://flagcdn.com/w40/ua.png", pot: 3 },                  // 33
-            { id: 'POL', name: "Polonia", flag: "https://flagcdn.com/w40/pl.png", pot: 3 },                  // 36
-            // Bombo 4
-            { id: 'SWE', name: "Suecia", flag: "https://flagcdn.com/w40/se.png", pot: 4 },                   // 37
-            { id: 'SRB', name: "Serbia", flag: "https://flagcdn.com/w40/rs.png", pot: 4 },                   // 40
-            { id: 'SCO', name: "Escocia", flag: "https://flagcdn.com/w40/gb-sct.png", pot: 4 },              // 42
-            { id: 'IRL', name: "Irlanda", flag: "https://flagcdn.com/w40/ie.png", pot: 4 },                  // s/d
-            { id: 'GHA', name: "Ghana", flag: "https://flagcdn.com/w40/gh.png", pot: 4, inv: true },         // 65
-            { id: 'ISR', name: "Israel", flag: "https://flagcdn.com/w40/il.png", pot: 4 }                    // s/d
-        ];
-
         // Grupos del torneo (6 grupos de 4)
         const GROUP_NAMES = ['A', 'B', 'C', 'D', 'E', 'F'];
         window.GROUP_NAMES = GROUP_NAMES;
@@ -540,7 +506,6 @@
                         <td class="py-2 flex items-center gap-2">
                             <img src="${t.flag}" class="flag-icon" alt="${t.name}">
                             <span class="font-medium text-sm truncate w-24" title="${t.name}">${t.name}</span>
-                            ${t.inv ? '<span class="text-[9px] px-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30" title="Seleccion invitada">INV</span>' : ''}
                         </td>
                         <td class="py-2 text-center text-sm font-bold text-blue-400">${t.pts}</td>
                         <td class="py-2 text-center text-xs text-slate-400">${t.pj}</td>
@@ -560,7 +525,7 @@
                     return `
                         <div class="glass-panel p-2 mb-2 match-card flex justify-between items-center ${statusClass}" onclick="openMatchEditor('${m.id}')">
                             <div class="flex items-center gap-2 w-2/5">
-                                <img src="${m.t1.flag}" class="flag-icon w-5 h-3" alt="${m.t1.name}">
+                                <img src="${m.t1.flag}" class="flag-icon" alt="${m.t1.name}">
                                 <span class="text-xs truncate ${m.played && m.s1 > m.s2 ? 'font-bold text-white' : 'text-slate-300'}">${m.t1.name}</span>
                             </div>
                             <div class="w-1/5 text-center bg-slate-900/50 rounded py-1">
@@ -568,7 +533,7 @@
                             </div>
                             <div class="flex items-center justify-end gap-2 w-2/5">
                                 <span class="text-xs truncate text-right ${m.played && m.s2 > m.s1 ? 'font-bold text-white' : 'text-slate-300'}">${m.t2.name}</span>
-                                <img src="${m.t2.flag}" class="flag-icon w-5 h-3" alt="${m.t2.name}">
+                                <img src="${m.t2.flag}" class="flag-icon" alt="${m.t2.name}">
                             </div>
                         </div>
                     `;
@@ -970,7 +935,7 @@
                     <div class="flex flex-col gap-2">
                         <div class="flex justify-between items-center bg-slate-900/50 p-1.5 rounded ${t1Win ? 'border border-blue-500/50' : ''}">
                             <div class="flex items-center gap-2">
-                                <img src="${match.t1.flag}" class="flag-icon w-5 h-3" alt="${match.t1.name}">
+                                <img src="${match.t1.flag}" class="flag-icon" alt="${match.t1.name}">
                                 <span class="${t1Win ? 'font-bold text-blue-300' : 'text-slate-300'} text-sm truncate max-w-[100px]">${match.t1.name}</span>
                                 ${seedTag(match.t1)}
                             </div>
@@ -978,7 +943,7 @@
                         </div>
                         <div class="flex justify-between items-center bg-slate-900/50 p-1.5 rounded ${t2Win ? 'border border-blue-500/50' : ''}">
                              <div class="flex items-center gap-2">
-                                <img src="${match.t2.flag}" class="flag-icon w-5 h-3" alt="${match.t2.name}">
+                                <img src="${match.t2.flag}" class="flag-icon" alt="${match.t2.name}">
                                 <span class="${t2Win ? 'font-bold text-blue-300' : 'text-slate-300'} text-sm truncate max-w-[100px]">${match.t2.name}</span>
                                 ${seedTag(match.t2)}
                             </div>
@@ -1023,7 +988,7 @@
             // Process all played matches
             state.matches.filter(m => m.played).forEach(m => {
                 // Defense
-                // Un torneo guardado puede traer selecciones de una version anterior
+                // Un torneo guardado puede traer equipos de una versión anterior
                 [m.t1, m.t2].forEach(t => { if (!defense[t.id]) defense[t.id] = { team: t, pj: 0, gc: 0 }; });
                 defense[m.t1.id].pj++; defense[m.t1.id].gc += m.s2;
                 defense[m.t2.id].pj++; defense[m.t2.id].gc += m.s1;
@@ -1051,7 +1016,7 @@
             DOM.sScorers.innerHTML = topScorers.map((s, i) => `
                 <tr class="border-b border-slate-700/30">
                     <td class="py-2 text-sm font-medium ${i===0?'text-yellow-400':''}">${s.name}</td>
-                    <td class="py-2"><div class="flex items-center gap-1"><img src="${s.team.flag}" class="w-4 h-3 rounded"><span class="text-xs text-slate-400">${s.team.name}</span></div></td>
+                    <td class="py-2"><div class="flex items-center gap-1"><img src="${s.team.flag}" class="flag-icon" alt=""><span class="text-xs text-slate-400">${s.team.name}</span></div></td>
                     <td class="py-2 text-center font-bold text-emerald-400">${s.goals}</td>
                 </tr>
             `).join('') || `<tr><td colspan="3" class="text-center py-4 text-slate-500 text-sm">Aún no hay goles registrados</td></tr>`;
@@ -1061,7 +1026,7 @@
             DOM.sAssists.innerHTML = topAssists.map((a, i) => `
                 <tr class="border-b border-slate-700/30">
                     <td class="py-2 text-sm font-medium ${i===0?'text-yellow-400':''}">${a.name}</td>
-                    <td class="py-2"><div class="flex items-center gap-1"><img src="${a.team.flag}" class="w-4 h-3 rounded"><span class="text-xs text-slate-400">${a.team.name}</span></div></td>
+                    <td class="py-2"><div class="flex items-center gap-1"><img src="${a.team.flag}" class="flag-icon" alt=""><span class="text-xs text-slate-400">${a.team.name}</span></div></td>
                     <td class="py-2 text-center font-bold text-blue-400">${a.count}</td>
                 </tr>
             `).join('') || `<tr><td colspan="3" class="text-center py-4 text-slate-500 text-sm">Aún no hay asistencias registradas</td></tr>`;
@@ -1075,7 +1040,7 @@
                 
             DOM.sDefense.innerHTML = topDefense.map((d, i) => `
                 <tr class="border-b border-slate-700/30">
-                    <td class="py-2"><div class="flex items-center gap-2"><img src="${d.team.flag}" class="w-5 h-3 rounded"><span class="text-sm font-medium ${i===0?'text-yellow-400':''}">${d.team.name}</span></div></td>
+                    <td class="py-2"><div class="flex items-center gap-2"><img src="${d.team.flag}" class="flag-icon" alt=""><span class="text-sm font-medium ${i===0?'text-yellow-400':''}">${d.team.name}</span></div></td>
                     <td class="py-2 text-center text-xs text-slate-400">${d.pj}</td>
                     <td class="py-2 text-center text-sm">${d.gc}</td>
                     <td class="py-2 text-center font-bold text-purple-400">${d.prom}</td>
@@ -1138,6 +1103,6 @@
     <!-- Firebase + bridge de persistencia realtime -->
     <script src="js/firebase-runtime-config.js"></script>
     <script src="js/firebase-config.js"></script>
-    <script src="js/simulator-bridge.js"></script>
+    <script src="js/simulator-bridge.js?v=intercontinental-2"></script>
 </body>
 </html>

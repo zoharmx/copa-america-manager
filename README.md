@@ -1,11 +1,11 @@
-# 🏆 Eurocopa Manager
+# 🏆 Mundial Intercontinental
 
-Simulador de Eurocopa (UEFA) con persistencia en tiempo real usando **Firebase Firestore**, desplegado en **Vercel**.
+Simulador del Mundial Intercontinental de clubes con persistencia en tiempo real usando **Firebase Firestore**, desplegado en **Vercel**.
 
 ## ✨ Características
 
-- **24 selecciones**: 20 de UEFA + 4 invitadas (2 CONMEBOL, 1 CONCACAF y 1 CAF)
-- Sorteo oficial automático (4 bombos de 6 armados por **ranking FIFA**, **6 grupos de 4**)
+- **24 clubes** con sus escudos
+- Sorteo oficial automático (4 bombos de 6, **6 grupos de 4**)
 - **Clasifican a octavos** los 2 primeros de cada grupo + los **4 mejores terceros** (tabla de terceros en vivo)
 - Gestión completa de fase de grupos y eliminatorias (octavos, cuartos, semis, final)
 - Edición de marcadores, goleadores y asistidores
@@ -14,16 +14,14 @@ Simulador de Eurocopa (UEFA) con persistencia en tiempo real usando **Firebase F
 
 ## 🏟️ Formato del torneo (24 equipos)
 
-**Bombos** (6 equipos cada uno, armados por ranking FIFA del 20 de julio de 2026; se reparte 1 de cada bombo por grupo):
+Los cuatro bombos siguen el orden de la lista de participantes. Cada grupo recibe un club de cada bombo.
 
-| Bombo | Selecciones (ranking FIFA) |
-|-------|-------------|
-| 1 | España (1), **Argentina** (2), Francia (3), Inglaterra (4), **Brasil** (5), Portugal (7) |
-| 2 | Bélgica (8), Holanda (9), **México** (10), Alemania (12), Croacia (13), Italia (15) |
-| 3 | Noruega (19), Dinamarca (21), Austria (23), Turquía (27), Ucrania (33), Polonia (36) |
-| 4 | Suecia (37), Serbia (40), Escocia (42), Irlanda (s/d), **Ghana** (65), Israel (s/d) |
-
-> En **negrita** las 4 selecciones invitadas (aparecen con la etiqueta `INV` en las tablas). `s/d`: sin dato de ranking, fuera del top 50.
+| Bombo | Clubes |
+|-------|--------|
+| 1 | Liverpool, Arsenal, Tottenham Hotspur, PSG, PSV, Real Madrid |
+| 2 | Athletic Bilbao, Real Betis, Juventus, Bayern Múnich, Napoli, Boca Juniors |
+| 3 | Inter de Miami, Santos, Tigres UANL, Club América, Chivas, Al Ahli Saudi FC |
+| 4 | Al Nassr FC, Al Qadsiah FC, Shanghai Port FC, Vancouver Whitecaps, Wolverhampton, River Plate |
 
 **Fase de grupos**: 6 grupos (A–F) de 4 equipos, todos contra todos → 36 partidos.
 

@@ -1,0 +1,31 @@
+// El orden de Mundial Intercontinental.md determina los cuatro bombos de seis.
+const teamsData = [
+    { id: "LIV", name: "Liverpool" },
+    { id: "ARS", name: "Arsenal" },
+    { id: "TOT", name: "Tottenham Hotspur" },
+    { id: "PSG", name: "PSG" },
+    { id: "PSV", name: "PSV" },
+    { id: "RMA", name: "Real Madrid" },
+    { id: "ATH", name: "Athletic Bilbao" },
+    { id: "BET", name: "Real Betis" },
+    { id: "JUV", name: "Juventus" },
+    { id: "BAY", name: "Bayern Múnich" },
+    { id: "NAP", name: "Napoli" },
+    { id: "BOC", name: "Boca Juniors" },
+    { id: "MIA", name: "Inter de Miami" },
+    { id: "SAN", name: "Santos" },
+    { id: "TIG", name: "Tigres UANL" },
+    { id: "AME", name: "Club América" },
+    { id: "GDL", name: "Chivas" },
+    { id: "AHL", name: "Al Ahli Saudi FC" },
+    { id: "NAS", name: "Al Nassr FC" },
+    { id: "QAD", name: "Al Qadsiah FC" },
+    { id: "SHA", name: "Shanghai Port FC" },
+    { id: "VAN", name: "Vancouver Whitecaps" },
+    { id: "WOL", name: "Wolverhampton" },
+    { id: "RIV", name: "River Plate" },
+].map((club, index) => ({
+    ...club,
+    flag: `escudos/${club.id.toLowerCase()}.png`,
+    pot: Math.floor(index / 6) + 1
+}));
